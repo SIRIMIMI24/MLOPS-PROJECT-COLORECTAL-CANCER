@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OncoFlow - Clinical Prediction</title>
+    <link rel="stylesheet" href="../static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="main-wrapper">
+    <div class="container">
+        <header class="header">
+            <h1>OncoFlow</h1>
+            <p>Colorectal Cancer Survival Prediction System</p>
+        </header>
+
+        <form action="/predict" method="POST" class="clinical-form">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label>Healthcare Costs ($)</label>
+                    <input type="number" name="Healthcare_Costs" step="0.01" required placeholder="e.g. 15000">
+                </div>
+                <div class="form-group">
+                    <label>Tumor Size (mm)</label>
+                    <input type="number" name="Tumor_Size_mm" step="0.1" required placeholder="e.g. 35.5">
+                </div>
+                <div class="form-group">
+                    <label>Treatment Type (ID)</label>
+                    <input type="number" name="Treatment_Type" step="1" required placeholder="1-4">
+                </div>
+                <div class="form-group">
+                    <label>Diabetes Status</label>
+                    <select name="Diabetes">
+                        <option value="0">Negative (0)</option>
+                        <option value="1">Positive (1)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Mortality Rate (per 100k)</label>
+                    <input type="number" name="Mortality_Rate_per_100K" step="0.01" required placeholder="e.g. 15.2">
+                </div>
+            </div>
+            <button type="submit" class="btn-submit">Analyze Patient Data</button>
+        </form>
+
+        {% if result %}
+        <div class="result-card {{ result.css_class }}">
+            <div class="result-header">
+                <h3>Prognosis Report</h3>
+                <span class="badge">{{ result.risk_label }}</span>
+            </div>
+            <div class="result-body">
+                <p class="prob-title">Estimated Survival Probability</p>
+                
+                <div class="progress-container">
+                    <div class="progress-bar" style="width: {{ result.probability }}%;"></div>
+                </div>
+                <div class="prob-value">{{ result.probability }}%</div>
+
+                <div class="recommendation-box">
+                    <strong>AI Recommendation:</strong> {{ result.message }}
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
+        {% if error %}
+        <div class="error-box">
+            {{ error }}
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+</body>
+</html>
